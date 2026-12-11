@@ -1,3 +1,4 @@
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-gray-700 p-8">
@@ -11,35 +12,40 @@ export default function Home() {
         </p>
       </header>
 
-      {/* Voyages */}
-      <section className="mb-8 rounded-xl bg-gray-600 p-6 shadow-md">
-        <h2 className="mb-4 text-xl font-semibold text-white">
-          Mes voyages
-        </h2>
-        <p className="text-gray-300">
-          Aucun voyage pour le moment.
-        </p>
-      </section>
+      {/* Grille du tableau de bord */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-      {/* Destinations */}
-      <section className="mb-8 rounded-xl bg-gray-600 p-6 shadow-md">
-        <h2 className="mb-4 text-xl font-semibold text-white">
-          Mes destinations
-        </h2>
-        <p className="text-gray-300">
-          Aucune destination pour le moment.
-        </p>
-      </section>
+        {/* Voyages */}
+        <section className="rounded-xl bg-gray-600 p-6 shadow-md">
+          <h2 className="mb-4 text-xl font-semibold text-white">
+            Mes voyages
+          </h2>
+          <p className="text-gray-300">
+            Aucun voyage pour le moment.
+          </p>
+        </section>
 
-      {/* Activités */}
-      <section className="mb-8 rounded-xl bg-gray-600 p-6 shadow-md">
-        <h2 className="mb-4 text-xl font-semibold text-white">
-          Mes activités
-        </h2>
-        <p className="text-gray-300">
-          Aucune activité pour le moment.
-        </p>        
-      </section>
+        {/* Destinations */}
+        <section className="rounded-xl bg-gray-600 p-6 shadow-md">
+          <h2 className="mb-4 text-xl font-semibold text-white">
+            Mes destinations
+          </h2>
+          <p className="text-gray-300">
+            Aucune destination pour le moment.
+          </p>
+        </section>
+
+        {/* Activités */}
+        <section className="rounded-xl bg-gray-600 p-6 shadow-md">
+          <h2 className="mb-4 text-xl font-semibold text-white">
+            Mes activités
+          </h2>
+          <p className="text-gray-300">
+            Aucune activité pour le moment.
+          </p>
+        </section>
+
+      </div>
     </main>
   );
 }
