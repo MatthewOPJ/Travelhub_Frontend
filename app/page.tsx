@@ -4,14 +4,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-700 p-8">
       <Header />
-        <h1 className="text-3xl font-bold text-white">
-          TravelHub
-        </h1>
-
-        <p className="mt-2 text-gray-300">
-          Bienvenue sur votre espace de voyage.
-        </p>
-
+      
       {/* Grille du tableau de bord */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 
