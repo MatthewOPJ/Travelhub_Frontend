@@ -1,13 +1,29 @@
+
+import { activities } from "../data/activities";
+
 export default function ActivitiesSection() {
   return (
-    <section className="rounded-xl bg-gray-600 p-6 shadow-md">
-      <h2 className="mb-4 text-xl font-semibold text-white">
-        Mes activités
-      </h2>
+    <section className="rounded-lg bg-gray-600 p-6">
+      <h2 className="mb-4 text-xl font-bold">Mes activités</h2>
 
-      <p className="text-gray-300">
-        Aucune activité pour le moment.
-      </p>
+      {activities.length === 0 ? (
+        <p>Aucune activité pour le moment.</p>
+      ) : (
+        <div className="space-y-4">
+          {activities.map((activity) => (
+            <div
+              key={activity.id}
+              className="rounded-lg bg-gray-500 p-4"
+            >
+              <h3 className="font-semibold">{activity.name}</h3>
+              <p>{activity.description}</p>
+              <p>Catégorie : {activity.category}</p>
+              <p>Date : {activity.date}</p>
+              <p>Coût : {activity.cost} $</p>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
