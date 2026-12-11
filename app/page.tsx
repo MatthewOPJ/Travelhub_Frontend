@@ -11,16 +11,25 @@ export default function Home() {
         </p>
       </header>
 
-      <section>
-        <h2>Mes voyages</h2>
+      {/* Voyages */}
+      <section className="mb-8 rounded-xl bg-gray-600 p-6 shadow-md">
+        <h2 className="mb-4 text-xl font-semibold text-white">
+          Mes voyages
+        </h2>
       </section>
 
-      <section>
-        <h2>Mes destinations</h2>
+      {/* Destinations */}
+      <section className="mb-8 rounded-xl bg-gray-600 p-6 shadow-md">
+        <h2 className="mb-4 text-xl font-semibold text-white">
+          Mes destinations
+        </h2>
       </section>
 
-      <section>
-        <h2>Mes activités</h2>
+      {/* Activités */}
+      <section className="mb-8 rounded-xl bg-gray-600 p-6 shadow-md">
+        <h2 className="mb-4 text-xl font-semibold text-white">
+          Mes activités
+        </h2>
       </section>
     </main>
   );
