@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import TripsSection from "./components/TripsSection";
 import DestinationsSection from "./components/DestinationsSection";
+import ActivitiesSection from "./components/ActivitiesSection";
 
 export default function Home() {
   return (
@@ -17,14 +18,7 @@ export default function Home() {
         <DestinationsSection />
 
         {/* Activités */}
-        <section className="rounded-xl bg-gray-600 p-6 shadow-md">
-          <h2 className="mb-4 text-xl font-semibold text-white">
-            Mes activités
-          </h2>
-          <p className="text-gray-300">
-            Aucune activité pour le moment.
-          </p>
-        </section>
+        <ActivitiesSection />
 
       </div>
     </main>
