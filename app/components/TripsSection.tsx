@@ -1,13 +1,27 @@
+
+import { trips } from "../data/trips";
+
 export default function TripsSection() {
   return (
-    <section className="rounded-xl bg-gray-600 p-6 shadow-md">
-      <h2 className="mb-4 text-xl font-semibold text-white">
-        Mes voyages
-      </h2>
+    <section className="rounded-lg bg-gray-600 p-6">
+      <h2 className="mb-4 text-xl font-bold">Mes voyages</h2>
 
-      <p className="text-gray-300">
-        Aucun voyage pour le moment.
-      </p>
+      {trips.length === 0 ? (
+        <p>Aucun voyage pour le moment.</p>
+      ) : (
+        <div className="space-y-4">
+          {trips.map((trip) => (
+            <div key={trip.id} className="rounded-lg bg-gray-500 p-4">
+              <h3 className="font-semibold">{trip.title}</h3>
+              <p>{trip.description}</p>
+              <p>
+                Du {trip.start_date} au {trip.end_date}
+              </p>
+              <p>Statut : {trip.status}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
