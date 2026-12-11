@@ -1,3 +1,4 @@
+// Ajout de données fictives pour tester
 import type { Trip } from "../types";
 
 export const trips: Trip[] = [
