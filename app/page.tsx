@@ -16,6 +16,9 @@ export default function Home() {
         <h2 className="mb-4 text-xl font-semibold text-white">
           Mes voyages
         </h2>
+        <p className="text-gray-300">
+          Aucun voyage pour le moment.
+        </p>
       </section>
 
       {/* Destinations */}
@@ -23,6 +26,9 @@ export default function Home() {
         <h2 className="mb-4 text-xl font-semibold text-white">
           Mes destinations
         </h2>
+        <p className="text-gray-300">
+          Aucune destination pour le moment.
+        </p>
       </section>
 
       {/* Activités */}
@@ -30,6 +36,9 @@ export default function Home() {
         <h2 className="mb-4 text-xl font-semibold text-white">
           Mes activités
         </h2>
+        <p className="text-gray-300">
+          Aucune activité pour le moment.
+        </p>        
       </section>
     </main>
   );
