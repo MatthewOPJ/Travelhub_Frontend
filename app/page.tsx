@@ -1,3 +1,5 @@
+
+import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -6,18 +8,14 @@ import TripsSection from "./components/TripsSection";
 import DestinationsSection from "./components/DestinationsSection";
 import ActivitiesSection from "./components/ActivitiesSection";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
+async function Dashboard() {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get("access_token")?.value;
 
-  // Aucun jeton : redirection vers la connexion
   if (!accessToken) {
     redirect("/login");
   }
 
-  // Vérifier le jeton auprès de Django
   const response = await fetch("http://localhost:8000/api/auth/me/", {
     headers: {
       Authorization: `Bearer ${accessToken}`,
@@ -25,7 +23,6 @@ export default async function Home() {
     cache: "no-store",
   });
 
-  // Jeton invalide ou expiré
   if (!response.ok) {
     redirect("/login");
   }
@@ -40,5 +37,13 @@ export default async function Home() {
         <ActivitiesSection />
       </div>
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<p>Chargement de TravelHub...</p>}>
+      <Dashboard />
+    </Suspense>
   );
 }
