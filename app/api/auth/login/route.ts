@@ -3,15 +3,15 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { email, password } = await request.json();
+    const { username, password } = await request.json();
 
-    const response = await fetch("http://localhost:8000/api/auth/token/", { 
+    const response = await fetch("http://localhost:8000/api/auth/token/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        username: email,
+        username,
         password,
       }),
     });
@@ -20,13 +20,13 @@ export async function POST(request: Request) {
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: "Courriel ou mot de passe invalide." },
+        { error: "Nom d'utilisateur ou mot de passe invalide." },
         { status: response.status }
       );
     }
 
     const result = NextResponse.json({ success: true });
-    //Ajout des cookies
+
     result.cookies.set("access_token", data.access, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     return result;
   } catch {
     return NextResponse.json(
-      { error: "Erreur de connexion au serveur." }, //Message d'erreur interne (au cas où)
+      { error: "Erreur de connexion au serveur." },
       { status: 500 }
     );
   }
