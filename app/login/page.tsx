@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
   return (
@@ -14,39 +14,43 @@ export default function LoginPage() {
           Connexion à TravelHub
         </h1>
 
-        
         <form
-        className="space-y-4"
-        onSubmit={async (e) => {
+          className="space-y-4"
+          onSubmit={async (e) => {
             e.preventDefault();
 
-            const response = await fetch("/api/auth/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ email, password }),
-            });
+            try {
+              const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ username, password }),
+              });
 
-            const data = await response.json();
+              const data = await response.json();
 
-            if (response.ok) {
-            window.location.href = "/";
-            } else {
-            alert(data.error);
+              if (response.ok) {
+                window.location.href = "/";
+              } else {
+                alert(data.error || "Erreur de connexion.");
+              }
+            } catch {
+              alert("Impossible de contacter le serveur.");
             }
-        }}
+          }}
         >
           <div>
             <label className="mb-2 block text-white">
-              Adresse courriel
+              Nom d'utilisateur
             </label>
+
             <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)} //Set email pour obliger le charactère "@"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               className="w-full rounded-lg bg-gray-500 p-3 text-white"
-              placeholder="exemple@email.com"
+              placeholder="Votre nom d'utilisateur"
               required
             />
           </div>
@@ -55,10 +59,11 @@ export default function LoginPage() {
             <label className="mb-2 block text-white">
               Mot de passe
             </label>
+
             <input
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)} //setPassword pour le rendre actuellement comme un mot de passe.
+              onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-lg bg-gray-500 p-3 text-white"
               placeholder="Votre mot de passe"
               required
@@ -76,4 +81,3 @@ export default function LoginPage() {
     </main>
   );
 }
-
