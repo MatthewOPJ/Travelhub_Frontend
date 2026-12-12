@@ -1,4 +1,3 @@
-
 import { trips } from "../data/trips";
 
 export default function TripsSection() {
