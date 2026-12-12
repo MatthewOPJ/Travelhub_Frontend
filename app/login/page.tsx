@@ -14,7 +14,29 @@ export default function LoginPage() {
           Connexion à TravelHub
         </h1>
 
-        <form className="space-y-4">
+        
+        <form
+        className="space-y-4"
+        onSubmit={async (e) => {
+            e.preventDefault();
+
+            const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email, password }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+            window.location.href = "/";
+            } else {
+            alert(data.error);
+            }
+        }}
+        >
           <div>
             <label className="mb-2 block text-white">
               Adresse courriel
@@ -54,3 +76,4 @@ export default function LoginPage() {
     </main>
   );
 }
+
