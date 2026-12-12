@@ -22,7 +22,7 @@ export default function LoginPage() {
             <input
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)} //Set email pour obliger le charactère "@"
               className="w-full rounded-lg bg-gray-500 p-3 text-white"
               placeholder="exemple@email.com"
               required
@@ -36,7 +36,7 @@ export default function LoginPage() {
             <input
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)} //setPassword pour le rendre actuellement comme un mot de passe.
               className="w-full rounded-lg bg-gray-500 p-3 text-white"
               placeholder="Votre mot de passe"
               required
