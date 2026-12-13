@@ -31,6 +31,31 @@ export default function TripsSection({ trips }: TripsSectionProps) {
     setShowForm(true);
   }
 
+  async function handleDeleteTrip(tripId: number) {
+  const confirmed = window.confirm(
+    "Es-tu certain de vouloir supprimer ce voyage ?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(`/api/trips/${tripId}/`, {
+      method: "DELETE",
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Impossible de supprimer le voyage.");
+      return;
+    }
+
+    router.refresh();
+  } catch {
+    alert("Impossible de contacter le serveur.");
+  }
+}
+
   return (
     <section className="rounded-lg bg-gray-600 p-6">
       <div className="mb-4 flex items-center justify-between">
@@ -62,6 +87,12 @@ export default function TripsSection({ trips }: TripsSectionProps) {
                 className="mt-3 rounded-lg bg-yellow-600 px-4 py-2 hover:bg-yellow-700"
               >
                 Modifier
+              </button>
+              <button
+                onClick={() => handleDeleteTrip(trip.id)}
+                className="mt-3 ml-2 rounded-lg bg-red-600 px-4 py-2 hover:bg-red-700"
+              >
+                Supprimer
               </button>
             </div>
           ))}
