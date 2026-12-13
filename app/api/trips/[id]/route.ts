@@ -27,7 +27,7 @@ export async function PATCH(
     const response = await fetch(
       `http://localhost:8000/api/trips/${id}/`,
       {
-        method: "PATCH",
+        method: "PATCH", //Patch va nous permettre de modifier l'info sans devoir TOUS renvoyer
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${accessToken}`,
