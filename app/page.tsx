@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import Header from "./components/Header";
+import TripForm from "./components/TripForm";
 import TripsSection from "./components/TripsSection";
 import DestinationsSection from "./components/DestinationsSection";
 import ActivitiesSection from "./components/ActivitiesSection";
