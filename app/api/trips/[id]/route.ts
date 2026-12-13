@@ -52,3 +52,49 @@ export async function PATCH(
     );
   }
 }
+
+export async function DELETE(
+  request: Request,
+  context: RouteContext
+) {
+  try {
+    const accessToken = request.headers
+      .get("cookie")
+      ?.match(/access_token=([^;]+)/)?.[1];
+
+    if (!accessToken) {
+      return NextResponse.json(
+        { error: "Vous devez être connecté." },
+        { status: 401 }
+      );
+    }
+
+    const { id } = await context.params;
+
+    const response = await fetch(
+      `http://localhost:8000/api/trips/${id}/`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+
+    if (!response.ok) {
+      const data = await response.json();
+
+      return NextResponse.json(data, {
+        status: response.status,
+      });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json(
+      { error: "Erreur lors de la suppression du voyage." },
+      { status: 500 }
+    );
+  }
+}
+
