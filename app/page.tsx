@@ -36,7 +36,7 @@ async function Dashboard() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <TripsSection trips={trips} />
         <DestinationsSection destinations={destinations} />
-        <ActivitiesSection />
+        <ActivitiesSection activities={activities} />
       </div>
     </main>
   );

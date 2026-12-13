@@ -15,5 +15,5 @@ export interface Activity {
   description: string;
   category: ActivityCategory;
   date: string;
-  cost: number;
+  cost: number | string;
 }

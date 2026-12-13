@@ -1,7 +1,13 @@
 
-import { activities } from "../data/activities";
+import type { Activity } from "../types";
 
-export default function ActivitiesSection() {
+type ActivitiesSectionProps = {
+  activities: Activity[];
+};
+
+export default function ActivitiesSection({
+  activities,
+}: ActivitiesSectionProps) {
   return (
     <section className="rounded-lg bg-gray-600 p-6">
       <h2 className="mb-4 text-xl font-bold">Mes activités</h2>
