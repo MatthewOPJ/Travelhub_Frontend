@@ -3,17 +3,19 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import type { Trip } from "../types";
 
 type TripFormProps = {
+  trip?: Trip;
   onSuccess: () => void;
 };
 
-export default function TripForm({ onSuccess }: TripFormProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [status, setStatus] = useState("draft");
+export default function TripForm({ trip, onSuccess }: TripFormProps) {
+  const [title, setTitle] = useState(trip?.title ?? "");
+  const [description, setDescription] = useState(trip?.description ?? "");
+  const [startDate, setStartDate] = useState(trip?.start_date ?? "");
+  const [endDate, setEndDate] = useState(trip?.end_date ?? "");
+  const [status, setStatus] = useState(trip?.status ?? "draft");
   const [errorMessage, setErrorMessage] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -21,31 +23,33 @@ export default function TripForm({ onSuccess }: TripFormProps) {
     setErrorMessage("");
 
     try {
-      const response = await fetch("/api/trips/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title,
-          description,
-          start_date: startDate,
-          end_date: endDate,
-          status,
-        }),
-      });
+      const response = await fetch(
+        trip ? `/api/trips/${trip.id}/` : "/api/trips/",
+        {
+          method: trip ? "PATCH" : "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title,
+            description,
+            start_date: startDate,
+            end_date: endDate,
+            status,
+          }),
+        }
+      );
 
       const data = await response.json();
 
       if (!response.ok) {
         setErrorMessage(
-          data.error || "Impossible de créer le voyage."
+          data.error || "Impossible d'enregistrer le voyage."
         );
         return;
       }
 
-      console.log("Voyage créé :", data);
-
+      console.log("Voyage enregistré :", data);
       onSuccess();
     } catch {
       setErrorMessage("Impossible de contacter le serveur.");
@@ -124,7 +128,7 @@ export default function TripForm({ onSuccess }: TripFormProps) {
           <select
             id="status"
             value={status}
-            onChange={(e) => setStatus(e.target.value)}
+            onChange={(e) => setStatus(e.target.value as Trip["status"])}
             className={inputStyle}
           >
             <option value="draft">Brouillon</option>
@@ -143,7 +147,7 @@ export default function TripForm({ onSuccess }: TripFormProps) {
           type="submit"
           className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
         >
-          Créer le voyage
+          {trip ? "Enregistrer les modifications" : "Créer le voyage"}
         </button>
       </form>
     </div>
