@@ -10,17 +10,42 @@ export default function TripForm() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [status, setStatus] = useState("draft");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setErrorMessage("");
 
-    console.log({
-      title,
-      description,
-      start_date: startDate,
-      end_date: endDate,
-      status,
-    });
+    console.log("Envoi du voyage...");
+
+    try {
+      const response = await fetch("/api/trips/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title,
+          description,
+          start_date: startDate,
+          end_date: endDate,
+          status,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setErrorMessage(
+          data.error || "Impossible de créer le voyage."
+        );
+        return;
+      }
+
+      console.log("Voyage créé :", data);
+    } catch {
+      setErrorMessage("Impossible de contacter le serveur.");
+    }
   }
 
   const inputStyle =
@@ -29,7 +54,6 @@ export default function TripForm() {
   return (
     <div className="w-full">
       <form onSubmit={handleSubmit} className="space-y-4">
-
         <div>
           <label htmlFor="title" className="block text-white">
             Titre du voyage
@@ -93,7 +117,6 @@ export default function TripForm() {
           <label htmlFor="status" className="block text-white">
             Statut du voyage
           </label>
-
           <select
             id="status"
             value={status}
@@ -108,13 +131,16 @@ export default function TripForm() {
           </select>
         </div>
 
+        {errorMessage && (
+          <p className="text-red-400">{errorMessage}</p>
+        )}
+
         <button
           type="submit"
           className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
         >
           Créer le voyage
         </button>
-
       </form>
     </div>
   );
