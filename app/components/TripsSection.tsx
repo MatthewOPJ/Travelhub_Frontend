@@ -12,11 +12,23 @@ type TripsSectionProps = {
 
 export default function TripsSection({ trips }: TripsSectionProps) {
   const [showForm, setShowForm] = useState(false);
+  const [selectedTrip, setSelectedTrip] = useState<Trip | undefined>();
   const router = useRouter();
 
   function handleSuccess() {
     setShowForm(false);
+    setSelectedTrip(undefined);
     router.refresh();
+  }
+
+  function handleAddTrip() {
+    setSelectedTrip(undefined);
+    setShowForm(true);
+  }
+
+  function handleEditTrip(trip: Trip) {
+    setSelectedTrip(trip);
+    setShowForm(true);
   }
 
   return (
@@ -25,7 +37,7 @@ export default function TripsSection({ trips }: TripsSectionProps) {
         <h2 className="text-xl font-bold">Mes voyages</h2>
 
         <button
-          onClick={() => setShowForm(true)}
+          onClick={handleAddTrip}
           className="rounded-lg bg-blue-600 px-4 py-2 hover:bg-blue-700"
         >
           + Ajouter un voyage
@@ -44,6 +56,13 @@ export default function TripsSection({ trips }: TripsSectionProps) {
                 Du {trip.start_date} au {trip.end_date}
               </p>
               <p>Statut : {trip.status}</p>
+
+              <button
+                onClick={() => handleEditTrip(trip)}
+                className="mt-3 rounded-lg bg-yellow-600 px-4 py-2 hover:bg-yellow-700"
+              >
+                Modifier
+              </button>
             </div>
           ))}
         </div>
@@ -53,7 +72,9 @@ export default function TripsSection({ trips }: TripsSectionProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
           <div className="w-full max-w-lg rounded-xl bg-gray-700 p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xl font-bold">Nouveau voyage</h2>
+              <h2 className="text-xl font-bold">
+                {selectedTrip ? "Modifier le voyage" : "Nouveau voyage"}
+              </h2>
 
               <button
                 onClick={() => setShowForm(false)}
@@ -63,7 +84,11 @@ export default function TripsSection({ trips }: TripsSectionProps) {
               </button>
             </div>
 
-            <TripForm onSuccess={handleSuccess} />
+            <TripForm
+              key={selectedTrip?.id ?? "new"}
+              trip={selectedTrip}
+              onSuccess={handleSuccess}
+            />
 
             <button
               onClick={() => setShowForm(false)}
