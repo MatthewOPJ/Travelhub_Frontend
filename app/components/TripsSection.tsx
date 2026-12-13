@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Trip } from "../types";
 import TripForm from "./TripForm";
 
@@ -10,6 +12,12 @@ type TripsSectionProps = {
 
 export default function TripsSection({ trips }: TripsSectionProps) {
   const [showForm, setShowForm] = useState(false);
+  const router = useRouter();
+
+  function handleSuccess() {
+    setShowForm(false);
+    router.refresh();
+  }
 
   return (
     <section className="rounded-lg bg-gray-600 p-6">
@@ -55,7 +63,7 @@ export default function TripsSection({ trips }: TripsSectionProps) {
               </button>
             </div>
 
-            <TripForm />
+            <TripForm onSuccess={handleSuccess} />
 
             <button
               onClick={() => setShowForm(false)}

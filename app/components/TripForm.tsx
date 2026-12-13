@@ -4,7 +4,11 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-export default function TripForm() {
+type TripFormProps = {
+  onSuccess: () => void;
+};
+
+export default function TripForm({ onSuccess }: TripFormProps) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -15,8 +19,6 @@ export default function TripForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage("");
-
-    console.log("Envoi du voyage...");
 
     try {
       const response = await fetch("/api/trips/", {
@@ -43,6 +45,8 @@ export default function TripForm() {
       }
 
       console.log("Voyage créé :", data);
+
+      onSuccess();
     } catch {
       setErrorMessage("Impossible de contacter le serveur.");
     }
