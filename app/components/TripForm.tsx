@@ -9,11 +9,23 @@ export default function TripForm() {
   const [endDate, setEndDate] = useState("");
   const [status, setStatus] = useState("draft");
 
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  console.log({
+    title,
+    description,
+    start_date: startDate,
+    end_date: endDate,
+    status,
+  });
+}
+
   return (
     <div>
         <h2>Créer un voyage</h2>
 
-        <form>
+        <form onSubmit={handleSubmit}>
             <div>
             <label htmlFor="title">Titre du voyage</label>
             <input
@@ -52,7 +64,26 @@ export default function TripForm() {
                 onChange={(e) => setEndDate(e.target.value)}
             />
             </div>
+            <div>
+            <label htmlFor="status">Statut du voyage</label>
+
+            <select
+                id="status"
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+            >
+                <option value="draft">Brouillon</option>
+                <option value="planned">Planifié</option>
+                <option value="ongoing">En cours</option>
+                <option value="completed">Terminé</option>
+                <option value="cancelled">Annulé</option>
+            </select>
+            </div>
+            <button type="submit">
+                Créer le voyage
+            </button>
         </form>
     </div>
+    
   );
 }
