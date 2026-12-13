@@ -1,14 +1,28 @@
+"use client";
 
+import { useState } from "react";
 import type { Trip } from "../types";
+import TripForm from "./TripForm";
 
 type TripsSectionProps = {
   trips: Trip[];
 };
 
 export default function TripsSection({ trips }: TripsSectionProps) {
+  const [showForm, setShowForm] = useState(false);
+
   return (
     <section className="rounded-lg bg-gray-600 p-6">
-      <h2 className="mb-4 text-xl font-bold">Mes voyages</h2>
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="text-xl font-bold">Mes voyages</h2>
+
+        <button
+          onClick={() => setShowForm(true)}
+          className="rounded-lg bg-blue-600 px-4 py-2 hover:bg-blue-700"
+        >
+          + Ajouter un voyage
+        </button>
+      </div>
 
       {trips.length === 0 ? (
         <p>Aucun voyage pour le moment.</p>
@@ -24,6 +38,32 @@ export default function TripsSection({ trips }: TripsSectionProps) {
               <p>Statut : {trip.status}</p>
             </div>
           ))}
+        </div>
+      )}
+
+      {showForm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+          <div className="w-full max-w-lg rounded-xl bg-gray-700 p-6 shadow-xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-xl font-bold">Nouveau voyage</h2>
+
+              <button
+                onClick={() => setShowForm(false)}
+                className="text-xl"
+              >
+                ✕
+              </button>
+            </div>
+
+            <TripForm />
+
+            <button
+              onClick={() => setShowForm(false)}
+              className="mt-4 rounded-lg bg-gray-500 px-4 py-2 hover:bg-gray-400"
+            >
+              Annuler
+            </button>
+          </div>
         </div>
       )}
     </section>

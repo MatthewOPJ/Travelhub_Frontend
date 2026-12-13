@@ -33,7 +33,6 @@ async function Dashboard() {
   return (
     <main className="min-h-screen bg-gray-700 p-8">
       <Header />
-
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <TripsSection trips={trips} />
         <DestinationsSection destinations={destinations} />

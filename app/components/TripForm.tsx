@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState } from "react";
+import type { FormEvent } from "react";
 
 export default function TripForm() {
   const [title, setTitle] = useState("");
@@ -9,81 +11,111 @@ export default function TripForm() {
   const [endDate, setEndDate] = useState("");
   const [status, setStatus] = useState("draft");
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-  event.preventDefault();
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-  console.log({
-    title,
-    description,
-    start_date: startDate,
-    end_date: endDate,
-    status,
-  });
-}
+    console.log({
+      title,
+      description,
+      start_date: startDate,
+      end_date: endDate,
+      status,
+    });
+  }
+
+  const inputStyle =
+    "mt-1 w-full rounded-lg border border-gray-500 bg-gray-800 px-3 py-2 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none";
 
   return (
-    <div>
-        <h2>Créer un voyage</h2>
+    <div className="w-full">
+      <form onSubmit={handleSubmit} className="space-y-4">
 
-        <form onSubmit={handleSubmit}>
-            <div>
-            <label htmlFor="title">Titre du voyage</label>
-            <input
-                id="title"
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-            />
-            </div>
+        <div>
+          <label htmlFor="title" className="block text-white">
+            Titre du voyage
+          </label>
+          <input
+            id="title"
+            type="text"
+            maxLength={150}
+            required
+            placeholder="Ex. Voyage à Montréal"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className={inputStyle}
+          />
+        </div>
 
-            <div>
-            <label htmlFor="description">Description</label>
-            <textarea
-                id="description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-            />
-            </div>
+        <div>
+          <label htmlFor="description" className="block text-white">
+            Description
+          </label>
+          <textarea
+            id="description"
+            placeholder="Décris ton voyage..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className={inputStyle}
+            rows={3}
+          />
+        </div>
 
-            <div>
-            <label htmlFor="startDate">Date de début</label>
-            <input
-                id="startDate"
-                type="date"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-            />
-            </div>
+        <div>
+          <label htmlFor="startDate" className="block text-white">
+            Date de début
+          </label>
+          <input
+            id="startDate"
+            type="date"
+            required
+            value={startDate}
+            onChange={(e) => setStartDate(e.target.value)}
+            className={inputStyle}
+          />
+        </div>
 
-            <div>
-            <label htmlFor="endDate">Date de fin</label>
-            <input
-                id="endDate"
-                type="date"
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
-            />
-            </div>
-            <div>
-            <label htmlFor="status">Statut du voyage</label>
+        <div>
+          <label htmlFor="endDate" className="block text-white">
+            Date de fin
+          </label>
+          <input
+            id="endDate"
+            type="date"
+            min={startDate || undefined}
+            required
+            value={endDate}
+            onChange={(e) => setEndDate(e.target.value)}
+            className={inputStyle}
+          />
+        </div>
 
-            <select
-                id="status"
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
-            >
-                <option value="draft">Brouillon</option>
-                <option value="planned">Planifié</option>
-                <option value="ongoing">En cours</option>
-                <option value="completed">Terminé</option>
-                <option value="cancelled">Annulé</option>
-            </select>
-            </div>
-            <button type="submit">
-                Créer le voyage
-            </button>
-        </form>
+        <div>
+          <label htmlFor="status" className="block text-white">
+            Statut du voyage
+          </label>
+
+          <select
+            id="status"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className={inputStyle}
+          >
+            <option value="draft">Brouillon</option>
+            <option value="planned">Planifié</option>
+            <option value="ongoing">En cours</option>
+            <option value="completed">Terminé</option>
+            <option value="cancelled">Annulé</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
+        >
+          Créer le voyage
+        </button>
+
+      </form>
     </div>
-    
   );
 }
