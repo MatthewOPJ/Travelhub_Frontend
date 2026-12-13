@@ -1,4 +1,4 @@
-
+import { getTrips } from "./lib/api";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -26,13 +26,13 @@ async function Dashboard() {
   if (!response.ok) {
     redirect("/login");
   }
-
+  const trips = await getTrips(accessToken);
   return (
     <main className="min-h-screen bg-gray-700 p-8">
       <Header />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <TripsSection />
+        <TripsSection trips={trips} />
         <DestinationsSection />
         <ActivitiesSection />
       </div>
