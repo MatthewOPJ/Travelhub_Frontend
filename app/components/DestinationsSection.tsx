@@ -1,7 +1,13 @@
 
-import { destinations } from "../data/destinations";
+import type { Destination } from "../types";
 
-export default function DestinationsSection() {
+type DestinationsSectionProps = {
+  destinations: Destination[];
+};
+
+export default function DestinationsSection({
+  destinations,
+}: DestinationsSectionProps) {
   return (
     <section className="rounded-lg bg-gray-600 p-6">
       <h2 className="mb-4 text-xl font-bold">Mes destinations</h2>
