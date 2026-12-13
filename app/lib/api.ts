@@ -14,3 +14,19 @@ export async function getTrips(accessToken: string) {
 
   return response.json();
 }
+
+export async function getDestinations(accessToken: string) {
+  const response = await fetch(`${API_URL}/api/destinations/`, {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error("Impossible de récupérer les destinations.");
+  }
+
+  return response.json();
+}
+
