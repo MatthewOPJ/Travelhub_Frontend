@@ -39,7 +39,10 @@ async function Dashboard() {
           destinations={destinations}
           trips={trips}
           />
-        <ActivitiesSection activities={activities} />
+        <ActivitiesSection
+          activities={activities}
+          destinations={destinations}
+        />
       </div>
     </main>
   );
