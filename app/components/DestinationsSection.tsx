@@ -15,6 +15,12 @@ export default function DestinationsSection({
   destinations,
   trips,
 }: DestinationsSectionProps) {
+  const router = useRouter();
+
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingDestination, setEditingDestination] =
+  useState<Destination | undefined>(undefined);
+
   return (
     <section className="rounded-lg bg-gray-600 p-6">
       <h2 className="mb-4 text-xl font-bold">Mes destinations</h2>
