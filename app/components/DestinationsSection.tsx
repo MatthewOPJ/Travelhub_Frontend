@@ -1,5 +1,10 @@
 
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import type { Destination, Trip } from "../types";
+import DestinationForm from "./DestinationForm";
 
 type DestinationsSectionProps = {
   destinations: Destination[];
