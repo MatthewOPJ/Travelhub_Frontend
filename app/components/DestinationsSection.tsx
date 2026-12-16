@@ -1,12 +1,14 @@
 
-import type { Destination } from "../types";
+import type { Destination, Trip } from "../types";
 
 type DestinationsSectionProps = {
   destinations: Destination[];
+  trips: Trip[];
 };
 
 export default function DestinationsSection({
   destinations,
+  trips,
 }: DestinationsSectionProps) {
   return (
     <section className="rounded-lg bg-gray-600 p-6">
@@ -16,20 +18,31 @@ export default function DestinationsSection({
         <p>Aucune destination pour le moment.</p>
       ) : (
         <div className="space-y-4">
-          {destinations.map((destination) => (
-            <div
-              key={destination.id}
-              className="rounded-lg bg-gray-500 p-4"
-            >
-              <h3 className="font-semibold">
-                {destination.city}, {destination.country}
-              </h3>
-              <p>
-                Du {destination.arrival_date} au{" "}
-                {destination.departure_date}
-              </p>
-            </div>
-          ))}
+          {destinations.map((destination) => {
+            const trip = trips.find(
+              (item) => item.id === destination.trip
+            );
+
+            return (
+              <div
+                key={destination.id}
+                className="rounded-lg bg-gray-500 p-4"
+              >
+                <h3 className="font-semibold">
+                  {destination.city}, {destination.country}
+                </h3>
+
+                <p>
+                  Du {destination.arrival_date} au{" "}
+                  {destination.departure_date}
+                </p>
+
+                <p>
+                  Voyage associé : {trip?.title ?? "Introuvable"}
+                </p>
+              </div>
+            );
+          })}
         </div>
       )}
     </section>
