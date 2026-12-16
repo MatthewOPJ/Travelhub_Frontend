@@ -41,7 +41,19 @@ export default function DestinationsSection({
 
   return (
     <section className="rounded-lg bg-gray-600 p-6">
-      <h2 className="mb-4 text-xl font-bold">Mes destinations</h2>
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="text-xl font-bold">Mes destinations</h2>
+
+        <button
+          onClick={() => {
+            setEditingDestination(undefined);
+            setIsFormOpen(true);
+          }}
+          className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+        >
+          + Ajouter
+        </button>
+      </div>
 
       {destinations.length === 0 ? (
         <p>Aucune destination pour le moment.</p>
