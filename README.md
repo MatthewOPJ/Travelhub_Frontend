@@ -53,20 +53,20 @@ Le projet est divisé en deux parties principales :
 - npm
 - Git
 
-### Étape 1 – Cloner le projet
+### Étape 1.1 – Cloner le projet
 
 ```bash
 git clone URL_DU_DEPOT
 cd TravelHub_Frontend
 ```
 
-### Étape 2 – Installer les dépendances
+### Étape 1.2 – Installer les dépendances
 
 ```bash
 npm install
 ```
 
-### Étape 3 – Configurer les variables d'environnement
+### Étape 1.3 – Configurer les variables d'environnement
 
 Créer un fichier `.env.local` à la racine du dossier `TravelHub_Frontend`.
 
@@ -80,7 +80,7 @@ DJANGO_API_URL=http://localhost:8000
 
 Remplacer les valeurs fictives par les informations de votre propre projet Supabase.
 
-### Étape 4 – Démarrer le frontend
+### Étape 1.4 – Démarrer le frontend
 
 ```bash
 npm run dev
@@ -90,7 +90,7 @@ L'application sera accessible à l'adresse :
 
 http://localhost:3000
 
-### Étape 5 – Compiler le frontend
+### Étape 1.5 – Compiler le frontend
 
 Pour vérifier que le frontend peut être compilé :
 
@@ -98,9 +98,87 @@ Pour vérifier que le frontend peut être compilé :
 npm run build
 ```
 
-### Étape 6 Installer le Backend (Django)
+### Étape 2.1 Installer le Backend (Django)
 
 https://github.com/MatthewOPJ/TravelHub_TP1_Inforoute
+
+## Installation du backend
+
+### Prérequis
+- Python
+- PostgreSQL
+- Git
+
+### Étape 2.2 – Cloner le projet
+
+```bash
+git clone URL_DU_DEPOT_BACKEND
+cd NOM_DU_DOSSIER_BACKEND
+```
+
+### Étape 2.3 – Créer un environnement virtuel
+
+```bash
+python -m venv .venv
+```
+
+### Étape 2.4 – Activer l'environnement virtuel
+
+Sous Windows PowerShell :
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Étape 2.5 – Installer les dépendances
+
+```bash
+pip install -r requirements.txt
+```
+
+### Étape 2.6 – Configurer les variables d'environnement
+
+Créer un fichier `.env` à la racine du backend, au même endroit que `manage.py`.
+
+Ajouter les variables suivantes :
+
+```env
+SECRET_KEY=VOTRE_CLE_DJANGO
+DEBUG=1
+
+DB_NAME=travelhub
+DB_USER=travelhub_user
+DB_PASSWORD=VOTRE_MOT_DE_PASSE
+DB_HOST=localhost
+DB_PORT=5432
+```
+
+Remplacer les valeurs fictives par les informations de votre propre environnement.
+
+**Important :**
+- Ne jamais publier le fichier `.env` sur GitHub.
+- Ne jamais partager la clé secrète Django ou le mot de passe PostgreSQL.
+- Le fichier `.env` doit être exclu du `.gitignore`.
+
+### Étape 2.7 – Configurer la base de données PostgreSQL
+
+Créer une base de données PostgreSQL nommée `travelhub` et un utilisateur ayant les permissions nécessaires.
+
+### Étape 2.8 – Appliquer les migrations
+
+```bash
+python manage.py migrate
+```
+
+### Étape 2.9 – Démarrer le serveur Django
+
+```bash
+python manage.py runserver
+```
+
+Le backend sera accessible à l'adresse :
+
+http://localhost:8000
 
 ### Liens pour les démonstrations
 
