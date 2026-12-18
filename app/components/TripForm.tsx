@@ -10,6 +10,7 @@ type TripFormProps = {
   onSuccess: () => void;
 };
 
+//Voici la fonction qui permet l'ajout d'un formulaire qui pop-up après l'appui sur le bouton d'ajouter un voyage
 export default function TripForm({ trip, onSuccess }: TripFormProps) {
   const [title, setTitle] = useState(trip?.title ?? "");
   const [description, setDescription] = useState(trip?.description ?? "");
@@ -26,7 +27,7 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
     setIsSubmitting(true);
 
     try {
-      // 1. Créer ou modifier le voyage dans Django
+      //Créer ou modifier le voyage dans Django
       const response = await fetch(
         trip ? `/api/trips/${trip.id}/` : "/api/trips/",
         {
@@ -53,7 +54,7 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
         return;
       }
 
-      // 2. Récupérer l'identifiant du voyage enregistré
+      //Récupérer l'identifiant du voyage enregistré
       const tripId = data.id ?? trip?.id;
 
       if (!tripId) {
@@ -63,7 +64,7 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
         return;
       }
 
-      // 3. Téléverser l'image si une image a été sélectionnée
+      //Téléverser l'image si une image a été sélectionnée
       if (image) {
         const imageFormData = new FormData();
 
@@ -99,6 +100,8 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
   const inputStyle =
     "mt-1 w-full rounded-lg border border-gray-500 bg-gray-800 px-3 py-2 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none";
 
+    //Le return nous donnes les champs avec leurs placeholders ainsi que leurs options par exemple pour le "Statut du voyage"
+    //Nous avons également un option pour ajouter un image qui prend les png, jpg et webp.
   return (
     <div className="w-full">
       <form onSubmit={handleSubmit} className="space-y-4">
