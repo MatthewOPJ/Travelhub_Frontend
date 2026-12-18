@@ -60,10 +60,10 @@ export default function TripsSection({ trips }: TripsSectionProps) {
     <section className="rounded-lg bg-gray-600 p-6">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-xl font-bold">Mes voyages</h2>
-
+      
         <button
           onClick={handleAddTrip}
-          className="rounded-lg bg-blue-600 px-4 py-2 hover:bg-blue-700"
+          className="rounded-lg bg-blue-700 px-4 py-2 hover:bg-blue-900"
         >
           + Ajouter un voyage
         </button>
@@ -96,14 +96,14 @@ export default function TripsSection({ trips }: TripsSectionProps) {
 
               <button
                 onClick={() => handleEditTrip(trip)}
-                className="mt-3 rounded-lg bg-yellow-600 px-4 py-2 hover:bg-yellow-700"
+                className="mt-3 rounded-lg bg-gray-700 px-4 py-2 hover:bg-gray-900"
               >
                 Modifier
               </button>
 
               <button
                 onClick={() => handleDeleteTrip(trip.id)}
-                className="mt-3 ml-2 rounded-lg bg-red-600 px-4 py-2 hover:bg-red-700"
+                className="mt-3 ml-2 rounded-lg bg-red-700 px-4 py-2 hover:bg-red-900"
               >
                 Supprimer
               </button>
