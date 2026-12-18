@@ -188,7 +188,7 @@ https://youtu.be/IxXjwbTUj8Y (CRUD)
 
 # Auteurs
 
-Matthew Philibert-Jones
+Matthew Philibert-Jones et
 Thomas Beaulieu
 
 Projet réalisé dans le cadre du TP2 du cours d'inforoute.
