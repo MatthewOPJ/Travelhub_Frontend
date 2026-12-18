@@ -115,7 +115,7 @@ export default function TripsSection({ trips }: TripsSectionProps) {
         </div>
       )}
 
-      {showForm && ( //ShowForm qui nous permet d'afficher le formulaire
+      {showForm && ( //ShowForm qui nous permet d'afficher le formulaire via TripForm
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
           <div className="w-full max-w-lg rounded-xl bg-gray-700 p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">

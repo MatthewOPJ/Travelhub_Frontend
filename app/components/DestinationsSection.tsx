@@ -26,16 +26,19 @@ export default function DestinationsSection({
     router.refresh();
   }
 
+  //Fonction qui permet de présenter le formulaire d'ajout de destination pour en créer une
   function handleAddDestination() {
     setSelectedDestination(undefined);
     setShowForm(true);
   }
 
+  //Fontion qui nous afficher le formulaire avec les données d'une destination existante afin de pouvoir la modifier
   function handleEditDestination(destination: Destination) {
     setSelectedDestination(destination);
     setShowForm(true);
   }
 
+  //Fonction qui permet de supprimer une destination
   async function handleDeleteDestination(destinationId: number) {
     const confirmed = window.confirm(
       "Es-tu certain de vouloir supprimer cette destination ?"
@@ -78,7 +81,7 @@ export default function DestinationsSection({
       </div>
 
       {destinations.length === 0 ? (
-        <p>Aucune destination pour le moment.</p>
+        <p>Aucune destination pour le moment.</p> //Message affiché s'il n'y a aucune destination 
       ) : (
         <div className="space-y-4">
           {destinations.map((destination) => {
@@ -108,7 +111,7 @@ export default function DestinationsSection({
                 </h3>
 
                 <p>
-                  Du {destination.arrival_date} au{" "}
+                  Du {destination.arrival_date} au{" "} {/* Très important le arrival et departure date ne peut PAS dépasser la date ni aller avant celle du voyage prévue */}
                   {destination.departure_date}
                 </p>
 
@@ -135,7 +138,7 @@ export default function DestinationsSection({
         </div>
       )}
 
-      {showForm && (
+      {showForm && ( //showForm qui permet d'afficher le formulaire via DestinationForm
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
           <div className="w-full max-w-lg rounded-xl bg-gray-700 p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
