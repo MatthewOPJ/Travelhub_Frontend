@@ -46,12 +46,65 @@ Le projet est divisé en deux parties principales :
 - **TravelHub_Frontend** : application web développée avec Next.js.
 - **TravelHub** : backend développé avec Django, responsable de la logique métier, des API et de la communication avec la base de données.
 
-# Installation et démarrage
+## Installation du frontend (Next.js)
 
-Les instructions détaillées d'installation et de configuration seront ajoutées dans cette section afin de permettre à un autre développeur de reproduire l'environnement du projet.
+### Prérequis
+- Node.js
+- npm
+- Git
+
+### Étape 1 – Cloner le projet
+
+```bash
+git clone URL_DU_DEPOT
+cd TravelHub_Frontend
+```
+
+### Étape 2 – Installer les dépendances
+
+```bash
+npm install
+```
+
+### Étape 3 – Configurer les variables d'environnement
+
+Créer un fichier `.env.local` à la racine du dossier `TravelHub_Frontend`.
+
+Ajouter les variables suivantes :
+
+```env
+SUPABASE_URL=VOTRE_URL_SUPABASE
+SUPABASE_SECRET_KEY=VOTRE_CLE_SECRETE_SUPABASE
+DJANGO_API_URL=http://localhost:8000
+```
+
+Remplacer les valeurs fictives par les informations de votre propre projet Supabase.
+
+### Étape 4 – Démarrer le frontend
+
+```bash
+npm run dev
+```
+
+L'application sera accessible à l'adresse :
+
+http://localhost:3000
+
+### Étape 5 – Compiler le frontend
+
+Pour vérifier que le frontend peut être compilé :
+
+```bash
+npm run build
+```
+
+### Étape 6 Installer le Backend (Django)
+
+https://github.com/MatthewOPJ/TravelHub_TP1_Inforoute
 
 # Auteurs
 
 Matthew Philibert-Jones
 Thomas Beaulieu
+
 Projet réalisé dans le cadre du TP2 du cours d'inforoute.
