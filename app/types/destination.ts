@@ -8,3 +8,5 @@ export interface Destination {
   image_path: string;
   imageUrl?: string | null;
 }
+
+//Voici les données de Destination

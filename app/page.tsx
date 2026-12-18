@@ -1,4 +1,3 @@
-
 import { getTrips, getDestinations, getActivities } from "./lib/api";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
@@ -9,6 +8,7 @@ import Header from "./components/Header";
 import TripsSection from "./components/TripsSection";
 import DestinationsSection from "./components/DestinationsSection";
 import ActivitiesSection from "./components/ActivitiesSection";
+
 
 async function getSignedImageUrl(imagePath: string) {
   if (!imagePath) return null;

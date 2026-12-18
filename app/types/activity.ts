@@ -1,4 +1,3 @@
-
 export type ActivityCategory =
   | "culture"
   | "food"
@@ -17,3 +16,6 @@ export interface Activity {
   date: string;
   cost: number | string;
 }
+
+
+//Voici les données d'Activity

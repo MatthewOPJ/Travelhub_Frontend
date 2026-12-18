@@ -1,4 +1,3 @@
-
 export type TripStatus =
   | "draft"
   | "planned"
@@ -18,3 +17,6 @@ export interface Trip {
   created_at: string;
   updated_at: string;
 }
+
+
+//Voici les données de Trips
