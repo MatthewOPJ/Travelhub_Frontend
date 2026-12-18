@@ -91,6 +91,18 @@ export default function DestinationsSection({
                 key={destination.id}
                 className="rounded-lg bg-gray-500 p-4"
               >
+                {destination.imageUrl ? (
+                  <img
+                    src={destination.imageUrl}
+                    alt={`Image de ${destination.city}`}
+                    className="mb-3 h-48 w-full rounded-lg object-cover"
+                  />
+                ) : (
+                  <div className="mb-3 flex h-32 items-center justify-center rounded-lg bg-gray-400 text-gray-800">
+                    Aucune image disponible
+                  </div>
+                )}
+
                 <h3 className="font-semibold">
                   {destination.city}, {destination.country}
                 </h3>
