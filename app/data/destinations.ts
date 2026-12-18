@@ -1,3 +1,4 @@
+
 // Ajout de données fictives pour tester
 import type { Destination } from "../types";
 
@@ -9,5 +10,6 @@ export const destinations: Destination[] = [
     country: "France",
     arrival_date: "2027-06-10",
     departure_date: "2027-06-20",
+    image_path: "",
   },
 ];

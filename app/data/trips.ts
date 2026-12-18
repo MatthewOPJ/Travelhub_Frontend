@@ -1,3 +1,4 @@
+
 // Ajout de données fictives pour tester
 import type { Trip } from "../types";
 
@@ -9,6 +10,7 @@ export const trips: Trip[] = [
     start_date: "2027-06-10",
     end_date: "2027-06-20",
     status: "planned",
+    image_path: "",
     created_at: "2026-12-11",
     updated_at: "2026-12-11",
   },
