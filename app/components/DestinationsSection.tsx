@@ -71,7 +71,7 @@ export default function DestinationsSection({
 
         <button
           onClick={handleAddDestination}
-          className="rounded-lg bg-blue-600 px-4 py-2 hover:bg-blue-700"
+          className="rounded-lg bg-blue-700 px-4 py-2 hover:bg-blue-900"
         >
           + Ajouter une destination
         </button>
@@ -118,14 +118,14 @@ export default function DestinationsSection({
 
                 <button
                   onClick={() => handleEditDestination(destination)}
-                  className="mt-3 rounded-lg bg-yellow-600 px-4 py-2 hover:bg-yellow-700"
+                  className="mt-3 rounded-lg bg-gray-700 px-4 py-2 hover:bg-gray-900"
                 >
                   Modifier
                 </button>
 
                 <button
                   onClick={() => handleDeleteDestination(destination.id)}
-                  className="mt-3 ml-2 rounded-lg bg-red-600 px-4 py-2 hover:bg-red-700"
+                  className="mt-3 ml-2 rounded-lg bg-red-700 px-4 py-2 hover:bg-red-900"
                 >
                   Supprimer
                 </button>

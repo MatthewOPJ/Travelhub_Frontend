@@ -64,7 +64,7 @@ export default function ActivitiesSection({
         <button
           onClick={handleAddActivity}
           disabled={!destinations.length}
-          className="rounded-lg bg-blue-600 px-4 py-2 hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-lg bg-blue-700 px-4 py-2 hover:bg-blue-900 disabled:opacity-50"
         >
           + Ajouter une activité
         </button>
@@ -105,14 +105,14 @@ export default function ActivitiesSection({
                 <div className="mt-3 flex gap-2">
                   <button
                     onClick={() => handleEditActivity(activity)}
-                    className="rounded bg-yellow-600 px-3 py-1 text-white hover:bg-yellow-700"
+                    className="rounded bg-gray-700 px-3 py-1 text-white hover:bg-gray-900"
                   >
                     Modifier
                   </button>
 
                   <button
                     onClick={() => handleDeleteActivity(activity.id)}
-                    className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+                    className="rounded bg-red-700 px-3 py-1 text-white hover:bg-red-900"
                   >
                     Supprimer
                   </button>
