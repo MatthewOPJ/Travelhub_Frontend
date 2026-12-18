@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 
+//Fonction qui permet l'authentification et affiches des messages d'erreurs dependant de l'erreur
 export async function POST(request: Request) {
   try {
     const { username, password } = await request.json();
