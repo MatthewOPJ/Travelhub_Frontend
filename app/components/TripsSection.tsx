@@ -32,29 +32,29 @@ export default function TripsSection({ trips }: TripsSectionProps) {
   }
 
   async function handleDeleteTrip(tripId: number) {
-  const confirmed = window.confirm(
-    "Es-tu certain de vouloir supprimer ce voyage ?"
-  );
+    const confirmed = window.confirm(
+      "Es-tu certain de vouloir supprimer ce voyage ?"
+    );
 
-  if (!confirmed) return;
+    if (!confirmed) return;
 
-  try {
-    const response = await fetch(`/api/trips/${tripId}/`, {
-      method: "DELETE",
-    });
+    try {
+      const response = await fetch(`/api/trips/${tripId}/`, {
+        method: "DELETE",
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (!response.ok) {
-      alert(data.error || "Impossible de supprimer le voyage.");
-      return;
+      if (!response.ok) {
+        alert(data.error || "Impossible de supprimer le voyage.");
+        return;
+      }
+
+      router.refresh();
+    } catch {
+      alert("Impossible de contacter le serveur.");
     }
-
-    router.refresh();
-  } catch {
-    alert("Impossible de contacter le serveur.");
   }
-}
 
   return (
     <section className="rounded-lg bg-gray-600 p-6">
@@ -75,6 +75,18 @@ export default function TripsSection({ trips }: TripsSectionProps) {
         <div className="space-y-4">
           {trips.map((trip) => (
             <div key={trip.id} className="rounded-lg bg-gray-500 p-4">
+              {trip.imageUrl ? (
+                <img
+                  src={trip.imageUrl}
+                  alt={`Image du voyage ${trip.title}`}
+                  className="mb-3 h-48 w-full rounded-lg object-cover"
+                />
+              ) : (
+                <div className="mb-3 flex h-32 items-center justify-center rounded-lg bg-gray-400 text-gray-800">
+                  Aucune image disponible
+                </div>
+              )}
+
               <h3 className="font-semibold">{trip.title}</h3>
               <p>{trip.description}</p>
               <p>
@@ -88,6 +100,7 @@ export default function TripsSection({ trips }: TripsSectionProps) {
               >
                 Modifier
               </button>
+
               <button
                 onClick={() => handleDeleteTrip(trip.id)}
                 className="mt-3 ml-2 rounded-lg bg-red-600 px-4 py-2 hover:bg-red-700"
