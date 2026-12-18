@@ -22,11 +22,13 @@ export default function ActivitiesSection({
 
   const router = useRouter();
 
+  //Fonction qui permet d'ajouter un activité à l'aide de son formulaire
   function handleAddActivity() {
     setSelectedActivity(undefined);
     setShowForm(true);
   }
 
+  //Fonction qui permet de modifier un activité en montrant le formulaire et les données de la dicte activité à modifier
   function handleEditActivity(activity: Activity) {
     setSelectedActivity(activity);
     setShowForm(true);
@@ -38,6 +40,7 @@ export default function ActivitiesSection({
     router.refresh();
   }
 
+  //Fonction qui permet de supprimer un activité
   async function handleDeleteActivity(id: number) {
     const confirmed = window.confirm(
       "Es-tu certain de vouloir supprimer cette activité ?"
@@ -72,7 +75,7 @@ export default function ActivitiesSection({
 
       {!destinations.length && (
         <p className="mb-4 text-gray-300">
-          Tu dois d'abord créer une destination pour ajouter une activité.
+          Tu dois d'abord créer une destination pour ajouter une activité.  {/* Message affiché si aucune destination est présente */}
         </p>
       )}
 
@@ -123,7 +126,7 @@ export default function ActivitiesSection({
         </div>
       )}
 
-      {showForm && (
+      {showForm && ( //ShowForm qui nous permet d'afficher le formulaire pour activity via ActivityForm
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
           <div className="w-full max-w-lg rounded-xl bg-gray-700 p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">

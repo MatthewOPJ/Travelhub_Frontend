@@ -90,7 +90,7 @@ export default function ActivityForm({
     "mt-1 w-full rounded-lg border border-gray-500 bg-gray-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none";
 
     //Bien sûre on a le formulaire pour les activités qui fait c'est 3 choses :
-    // 1. Impossible de créer s'il n'y a aucun voyage ou destination
+    // 1. Impossible de créer s'il n'y a aucune destination
     // 2. Il prend SEULEMENT les dates d'une destination, il ne peut ni dépasser ni aller avant celà, c'est géré à l'aide arrival et departure dates
     // 3. Il y a un coût également à chaque activité
   return (
