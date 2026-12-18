@@ -100,7 +100,8 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
   const inputStyle =
     "mt-1 w-full rounded-lg border border-gray-500 bg-gray-800 px-3 py-2 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none";
 
-    //Le return nous donnes les champs avec leurs placeholders ainsi que leurs options par exemple pour le "Statut du voyage"
+    //Le formulaire nous donnes les champs avec leurs placeholders ainsi que leurs options par exemple pour le "Statut du voyage"
+    //Également nous avons les dates prévu d'un voyage
     //Nous avons également un option pour ajouter un image qui prend les png, jpg et webp.
   return (
     <div className="w-full">
