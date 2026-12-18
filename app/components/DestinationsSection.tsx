@@ -95,7 +95,7 @@ export default function DestinationsSection({
                   <img
                     src={destination.imageUrl}
                     alt={`Image de ${destination.city}`}
-                    className="mb-3 h-48 w-full rounded-lg object-cover"
+                    className="mb-3 h-48 w-full rounded-lg object-contain bg-gray-700"
                   />
                 ) : (
                   <div className="mb-3 flex h-32 items-center justify-center rounded-lg bg-gray-400 text-gray-800">
