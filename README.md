@@ -48,6 +48,8 @@ Le projet est divisé en deux parties principales :
 
 ## Installation du frontend (Next.js)
 
+https://github.com/MatthewOPJ/Travelhub_Frontend
+
 ### Prérequis
 - Node.js
 - npm
