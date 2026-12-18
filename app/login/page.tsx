@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 
+//Notre page de login qui vérifie qu'on utilise bien le bon utilisateur, nous laisses pas rentrer en cas de mauvais Username OU Password
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -18,7 +19,7 @@ export default function LoginPage() {
           className="space-y-4"
           onSubmit={async (e) => {
             e.preventDefault();
-
+            //Gestion d'erreurs potentielles pouvant empêcher une connexion
             try {
               const response = await fetch("/api/auth/login", {
                 method: "POST",
