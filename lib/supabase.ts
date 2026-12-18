@@ -8,3 +8,5 @@ export const supabase = createClient(
   supabaseUrl,
   supabaseSecretKey
 );
+
+//Se fichier nous permet de nous connecter a Supabase en allant chercher sa clé secret et l'url de supabase(ils sont dans des dossiers ignorés donc sans accès)
