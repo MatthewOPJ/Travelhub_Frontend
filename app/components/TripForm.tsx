@@ -16,13 +16,17 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
   const [startDate, setStartDate] = useState(trip?.start_date ?? "");
   const [endDate, setEndDate] = useState(trip?.end_date ?? "");
   const [status, setStatus] = useState(trip?.status ?? "draft");
+  const [image, setImage] = useState<File | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage("");
+    setIsSubmitting(true);
 
     try {
+      // 1. Créer ou modifier le voyage dans Django
       const response = await fetch(
         trip ? `/api/trips/${trip.id}/` : "/api/trips/",
         {
@@ -49,10 +53,46 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
         return;
       }
 
+      // 2. Récupérer l'identifiant du voyage enregistré
+      const tripId = data.id ?? trip?.id;
+
+      if (!tripId) {
+        setErrorMessage(
+          "Le voyage a été enregistré, mais son identifiant est introuvable."
+        );
+        return;
+      }
+
+      // 3. Téléverser l'image si une image a été sélectionnée
+      if (image) {
+        const imageFormData = new FormData();
+
+        imageFormData.append("image", image);
+        imageFormData.append("resourceType", "trip");
+        imageFormData.append("resourceId", String(tripId));
+
+        const imageResponse = await fetch("/api/images/upload", {
+          method: "POST",
+          body: imageFormData,
+        });
+
+        const imageData = await imageResponse.json();
+
+        if (!imageResponse.ok) {
+          setErrorMessage(
+            imageData.error ||
+              "Le voyage est enregistré, mais le téléversement de l'image a échoué."
+          );
+          return;
+        }
+      }
+
       console.log("Voyage enregistré :", data);
       onSuccess();
     } catch {
       setErrorMessage("Impossible de contacter le serveur.");
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -139,15 +179,36 @@ export default function TripForm({ trip, onSuccess }: TripFormProps) {
           </select>
         </div>
 
+        <div>
+          <label htmlFor="image" className="block text-white">
+            Image du voyage (facultatif)
+          </label>
+          <input
+            id="image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(e) => setImage(e.target.files?.[0] ?? null)}
+            className="mt-1 w-full text-sm text-white file:mr-3 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-white hover:file:bg-blue-700"
+          />
+          <p className="mt-1 text-sm text-gray-400">
+            Formats acceptés : JPG, PNG et WEBP. Maximum : 5 Mo.
+          </p>
+        </div>
+
         {errorMessage && (
           <p className="text-red-400">{errorMessage}</p>
         )}
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
+          disabled={isSubmitting}
+          className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {trip ? "Enregistrer les modifications" : "Créer le voyage"}
+          {isSubmitting
+            ? "Enregistrement..."
+            : trip
+              ? "Enregistrer les modifications"
+              : "Créer le voyage"}
         </button>
       </form>
     </div>
