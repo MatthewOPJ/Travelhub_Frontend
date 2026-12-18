@@ -15,3 +15,5 @@ export const trips: Trip[] = [
     updated_at: "2026-12-11",
   },
 ];
+
+//Voici les données bruts (test) de Trip

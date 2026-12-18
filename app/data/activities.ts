@@ -12,3 +12,5 @@ export const activities: Activity[] = [
     cost: 30,
   },
 ];
+
+//Voici les données bruts (test) d'Activity

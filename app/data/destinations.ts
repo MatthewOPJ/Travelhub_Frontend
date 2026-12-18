@@ -13,3 +13,5 @@ export const destinations: Destination[] = [
     image_path: "",
   },
 ];
+
+//Voici les données bruts (test) de Destination
