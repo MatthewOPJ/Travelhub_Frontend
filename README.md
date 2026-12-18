@@ -102,6 +102,10 @@ npm run build
 
 https://github.com/MatthewOPJ/TravelHub_TP1_Inforoute
 
+### Liens pour les démonstrations
+
+https://youtu.be/IxXjwbTUj8Y (CRUD)
+
 # Auteurs
 
 Matthew Philibert-Jones
