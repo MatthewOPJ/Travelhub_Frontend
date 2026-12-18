@@ -41,7 +41,7 @@ export default function DestinationForm({
     setIsSubmitting(true);
 
     try {
-      // 1. Créer ou modifier la destination dans Django
+      //Créer ou modifier la destination dans Django
       const response = await fetch(
         destination
           ? `/api/destinations/${destination.id}/`
@@ -70,7 +70,7 @@ export default function DestinationForm({
         return;
       }
 
-      // 2. Récupérer l'identifiant de la destination
+      //Récupérer l'identifiant de la destination
       const destinationId = data.id ?? destination?.id;
 
       if (!destinationId) {
@@ -80,7 +80,7 @@ export default function DestinationForm({
         return;
       }
 
-      // 3. Téléverser l'image si une image a été sélectionnée
+      //Téléverser l'image si une image a été sélectionnée
       if (image) {
         const imageFormData = new FormData();
 
@@ -115,6 +115,7 @@ export default function DestinationForm({
   const inputStyle =
     "mt-1 w-full rounded-lg border border-gray-500 bg-gray-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none";
 
+      //Le return fait la même chose pour tripForm.tsx, nous retournes les champs possible à écrire dedans ET la possibilité d'ajouter un image.
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
